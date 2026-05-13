@@ -1,0 +1,30 @@
+﻿import "package:flutter/material.dart";
+
+class AppTheme {
+  static const Color primary = Color(0xFF1B5E20);
+  static const Color primaryLight = Color(0xFF4CAF50);
+  static const Color accent = Color(0xFFFFA000);
+  static const Color bg = Color(0xFFF1F8E9);
+  static const Color userBubble = Color(0xFF1565C0);
+  static const Color botBubble = Color(0xFFFFFFFF);
+  static const Color errorBubble = Color(0xFFFFEBEE);
+
+  static ThemeData get theme => ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: primary, primary: primary),
+        useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: primary,
+          foregroundColor: Colors.white,
+          elevation: 2,
+        ),
+      );
+}
+
+class AppStrings {
+  static const Map<String, Map<String, String>> labels = {
+    "english": {"hint": "Ask about crops...", "placeholder": "Type your question and press Send", "thinking": "KrishiBot is thinking...", "clearConfirm": "Clear all messages?", "yes": "Yes", "no": "No"},
+    "hindi": {"hint": "??? ?? ???? ??? ?????...", "placeholder": "???? ?????? ????? ?? ?????", "thinking": "KrishiBot ??? ??? ??...", "clearConfirm": "??? ????? ??????", "yes": "???", "no": "????"},
+    "telugu": {"hint": "???? ??????? ??????...", "placeholder": "?? ?????? ???? ???? ??????", "thinking": "KrishiBot ????????????...", "clearConfirm": "????? ???????? ???????????", "yes": "?????", "no": "????"},
+  };
+  static String get(String lang, String key) => labels[lang]?[key] ?? labels["english"]![key]!;
+}
